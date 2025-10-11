@@ -1,0 +1,61 @@
+const { Op } = require("sequelize");
+const gameApiContanst = require("@Utils/contanst/game_api");
+const { AppUserRefundBetModel } = require("@Models/app/refund_bet/refund_bet.model");
+const { GameApiBetOrderModel } = require("@Models/game_api/bet_order.model");
+
+const GAME_TYPE = AppUserRefundBetModel.GAME_TYPE_ENUM;
+
+module.exports = async function (scanTime, percentRefund) {
+       if (percentRefund <= 0) return; // nếu phần trăm hoàn trả <= 0 thì không tính toán
+
+       const GAME_API_BET_ORDER_LIST = await GameApiBetOrderModel.findAll({
+              where: {
+                     action: GameApiBetOrderModel.ACTION_ENUM.SETTLED, // da hoan tat giao dich
+                     game_type: { // loại game không tính hoa hồng
+                            [Op.not]: [
+                                   gameApiContanst.GAME_TYPE.LOTTERY,
+                                   gameApiContanst.GAME_TYPE.SPORT_BOOK,
+                                   gameApiContanst.GAME_TYPE.VIRTUAL_SPORT
+                            ]
+                     }, // game slot
+                     createdAt: { [Op.gte]: scanTime } // scan 1h trước
+              },
+              attributes: ["id", "uid", "username", "game_type", "valid_bet_amount", "createdAt"],
+       });
+
+       for (const betOrder of GAME_API_BET_ORDER_LIST) {
+              if (betOrder.valid_bet_amount <= 0) continue; // Bỏ qua nếu valid_bet_amount = 0
+
+              const check_exited = await AppUserRefundBetModel.findOne({
+                     where: {
+                            uid: betOrder.uid,
+                            game_type: GAME_TYPE.API,
+                            game_name: AppUserRefundBetModel.GAME_NAME_ENUM.API,
+                            refund_type: AppUserRefundBetModel.REFUND_TYPE_ENUM.VALID_BET,
+                            refund_by: AppUserRefundBetModel.REFUND_BY_ENUM.API,
+                            bet_order_id: betOrder.id
+                     },
+                     attributes: ["id"]
+              });
+
+              if (check_exited) continue;
+
+              const refund_amount = betOrder.valid_bet_amount * percentRefund / 100; // số tiền hoàn trả = số tiền cược thực * phần trăm hoàn trả
+
+              if (refund_amount <= 0) continue; // nếu số tiền hoàn trả <= 0 thì không tính toán
+
+              // tạo bản ghi hoàn trả cược
+              await AppUserRefundBetModel.create({
+                     uid: betOrder.uid,
+                     game_type: GAME_TYPE.API,
+                     game_name: AppUserRefundBetModel.GAME_NAME_ENUM.API,
+                     refund_type: AppUserRefundBetModel.REFUND_TYPE_ENUM.VALID_BET,
+                     refund_by: AppUserRefundBetModel.REFUND_BY_ENUM.API,
+                     bet_order_id: betOrder.id,
+                     percent_refund: percentRefund,
+                     refund_amount: refund_amount,
+                     createdAt: betOrder.createdAt
+              });
+       }
+       return true;
+};

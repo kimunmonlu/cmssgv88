@@ -1,0 +1,30 @@
+module.exports = {
+       RESPONSE: {
+              CODE: {
+                     SUCCESS: 0,
+                     SERVER_ERROR: 999,
+                     MEMBER_NOT_EXIST: 1000,
+                     INSUFFICIENT_BALANCE: 1001,
+                     INCORRECT_AGENT_KEY: 1002,
+                     DUPLICATE_TRANSACTION: 1003,
+                     INVALID_SIGNATURE: 1004,
+                     DID_NOT_RETRIEVE_GAME_LIST: 1005,
+                     BET_DOES_NOT_EXIST: 1006,
+                     MAINTANCE: 2000,
+                     INVALID_PARAMER: 10002,
+              },
+              MESSAGE: {
+                     SUCCESS: "Success",
+                     SERVER_ERROR: "Internal Server Error",
+                     MEMBER_NOT_EXIST: "Member does not exist in APIMember does not exist in API",
+                     INSUFFICIENT_BALANCE: "Insufficient balance for API member",
+                     INCORRECT_AGENT_KEY: "Incorrect API agent key",
+                     DUPLICATE_TRANSACTION: "Duplicate API transaction",
+                     INVALID_SIGNATURE: "Invalid API signature",
+                     DID_NOT_RETRIEVE_GAME_LIST: "API did not retrieve game list",
+                     BET_DOES_NOT_EXIST: "Bet does not exist in API",
+                     MAINTANCE: "API product under maintenance",
+                     INVALID_PARAMER: "Invalid parameter",
+              },
+       },
+};

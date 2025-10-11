@@ -1,0 +1,5 @@
+H:\gamenew\containerexport\server>node --openssl-legacy-provider -e "require('module-alias/register'); require('@Loaders/db.connection'); const { GameApiConfigModel } = require('@Models/game_api/config/api_config.model'); const GsApiService = require('@Libs/gamingsoft'); GameApiConfigModel.findOne({ where: { api_name: 'API_1' } }).then(config => { const service = new GsApiService(config.api_config); return service.getLaunchGame('testuser', '112', '1', 'SEX002', 'html5-desktop'); }).then(result => { console.log('Test cuối cùng:', JSON.stringify(result, null, 2)); process.exit(0); }).catch(console.error);"
+Test cuối cùng: {
+  "status": 0,
+  "error_desc": null,
+  "error_message": null,

@@ -1,0 +1,18 @@
+module.exports = {
+       PING: "ping",
+       PONG: "pong",
+       SEND_TO_CLIENT_ID: "SEND_TO_CLIENT_ID",
+       INIT_CONFIG: "init_config",
+       CAPTCHA: "captcha",
+       AUTHENTICATION: "authentication",
+       NOTIFICATION: "notification",
+       USER: "user",
+       GAME: "game",
+       INBOX: "inbox",
+       TRANSFER: "transfer",
+       GAME_TRANSFER: "game_transfer",
+       OTP: "otp",
+       SECURITY: "security",
+       HISTORY_BET: "history_bet",
+       EVENT: "event",
+};

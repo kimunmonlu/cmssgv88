@@ -1,0 +1,60 @@
+# => Sử dụng custom environment
+
+# version: "3.4"
+
+# services:
+#        server:
+#               image: server-core:latest
+#               deploy:
+#                      mode: replicated
+#                      replicas: 1
+#                      restart_policy:
+#                             condition: any
+#               ports:
+#                      - target: 3000
+#                        published: 3333
+#                        protocol: tcp
+#                        mode: host
+#               environment:
+#                      - ENV_ENVIROMENT=production
+#                      - SENTY_DSN=https://091eaea5a29d40878a47eafb474b00c1@o4508154147373056.ingest.de.sentry.io/4509104560799824
+#                      - JWT_SCRET_KEY=bUfxkJXG5xOtaOqRyTmXqWGl4ZxNSyAPbJGVfc7DKix2lyBMJn6TtmKQER52q2eC
+#                      - JWT_EXPIRES_IN=30d
+#                      - JWT_REFRESH_EXPIRES_IN=30d
+#                      - APP_SECRET_KEY=bUfxkJXG5xOtaOqRyTmXqWGl4ZxNS
+#                      - APP_NAME=XOK102
+#                      - APP_URL=xok102.com
+#                      - SERVER_PORT=3000
+#                      - SERVER_URL=https://signal.xok102.com
+#                      - SERVER_LOG_REQUEST=false
+#                      - MYSQL_HOST=103.116.38.55
+#                      - MYSQL_PORT=3306
+#                      - MYSQL_DATABASE=xok102
+#                      - MYSQL_USERNAME=xok102
+#                      - MYSQL_PASSWORD=123123123@Aa
+#                      - MYSQL_LOG_SYNC=false
+#                      - MYSQL_LOG_QUERY=false
+#                      - REDIS_HOST=103.116.38.55
+#                      - REDIS_PORT=6379
+#                      - REDIS_PASSWORD=01635912116Aa
+#                      - TELEGRAM_BOT_TOKEN=7516561367:AAFnMRAmQFOyRvYuMvo7VGlhSrPA9IJ9hZc
+
+# => Sử dụng environment file
+
+version: "3.4"
+
+services:
+       server:
+              image: server-core:latest
+              deploy:
+                     mode: replicated
+                     replicas: 1
+                     restart_policy:
+                            condition: any
+              ports:
+                     - target: 8009 # port của server
+                       published: 3333 # port export của container
+                       protocol: tcp
+                       mode: host
+              env_file:
+                     - .env

@@ -1,0 +1,26 @@
+{
+       "compilerOptions": {
+              "baseUrl": "./src/app",
+              "module": "commonjs",
+              "paths": {
+                     "@": ["./*"],
+                     "@Express": ["./express.js"],
+                     "@WebSocket": ["./websocket.js"],
+                     "@Env": ["./configs/env.js"],
+                     "@Configs/*": ["./configs/*"],
+                     "@Controllers/*": ["./controllers/*"],
+                     "@Databases/*": ["./databases/*"],
+                     "@Utils/*": ["./utils/*"],
+                     "@Validations/*": ["./validations/*"],
+                     "@Loaders/*": ["./loaders/*"],
+                     "@Middlewares/*": ["./middlewares/*"],
+                     "@Models/*": ["./models/*"],
+                     "@Libs/*": ["./libs/*"],
+                     "@Routers/*": ["./routers/*"],
+                     "@Services/*": ["./services/*"],
+                     "@Workers/*": ["./workers/*"],
+                     "@Schedules/*": ["./schedules/*"],
+              }
+       },
+       "exclude": ["node_modules", "build", "dist"]
+}

@@ -1,0 +1,22 @@
+{
+    "EG001": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/EG/EG001.png",
+        "name": "Lightning Roulette"
+    },
+    "EG002": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/EG/EG002.png", 
+        "name": "Crazy Time"
+    },
+    "EG003": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/EG/EG003.png",
+        "name": "Monopoly Live"
+    },
+    "EG004": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/EG/EG004.png",
+        "name": "Dream Catcher"
+    },
+    "EG005": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/EG/EG005.png",
+        "name": "Mega Ball"
+    }
+}

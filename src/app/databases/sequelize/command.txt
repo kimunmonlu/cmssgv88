@@ -1,0 +1,10 @@
+
+
+
+# Generate Seeds
+npx sequelize-cli seed:generate --name seed-app-role-permission
+
+# Run All Seeds
+npx sequelize-cli db:seed:all
+# Run Custom Seeds File
+npx sequelize-cli db:seed --seed ten_file_seeder.js

@@ -1,0 +1,222 @@
+[
+       {
+              "provider": "SBO",
+              "currency": "IDR2",
+              "status": "ACTIVATED",
+              "provider_id": 2,
+              "product_id": 52,
+              "product_code": 1012,
+              "product_name": "sbo",
+              "game_type": "SPORT_BOOK",
+              "product_title": "SBO"
+       },
+       {
+              "provider": "SA Gaming",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 8,
+              "product_id": 116,
+              "product_code": 1185,
+              "product_name": "sa_gaming",
+              "game_type": "LIVE_CASINO",
+              "product_title": "SA Gaming"
+       },
+       {
+              "provider": "WMCasino",
+              "currency": "IDR2",
+              "status": "DEACTIVATED",
+              "provider_id": 17,
+              "product_id": 7,
+              "product_code": 1020,
+              "product_name": "wm_casino",
+              "game_type": "LIVE_CASINO",
+              "product_title": "WMCasino"
+       },
+       {
+              "provider": "WMCasino",
+              "currency": "CNY",
+              "status": "ACTIVATED",
+              "provider_id": 17,
+              "product_id": 7,
+              "product_code": 1020,
+              "product_name": "wm_casino",
+              "game_type": "LIVE_CASINO",
+              "product_title": "WMCasino"
+       },
+       {
+              "provider": "AWC",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 23,
+              "product_id": 29,
+              "product_code": 1022,
+              "product_name": "sexy_gaming",
+              "game_type": "LIVE_CASINO",
+              "product_title": "SexyGaming"
+       },
+       {
+              "provider": "Evolution",
+              "currency": "IDR2",
+              "status": "ACTIVATED",
+              "provider_id": 29,
+              "product_id": 87,
+              "product_code": 1167,
+              "product_name": "big_time_gaming",
+              "game_type": "SLOT",
+              "product_title": "BigTimeGaming"
+       },
+       {
+              "provider": "Evolution",
+              "currency": "IDR2",
+              "status": "ACTIVATED",
+              "provider_id": 29,
+              "product_id": 2,
+              "product_code": 1002,
+              "product_name": "evolution",
+              "game_type": "LIVE_CASINO",
+              "product_title": "Evolution"
+       },
+       {
+              "provider": "Evolution",
+              "currency": "IDR2",
+              "status": "ACTIVATED",
+              "provider_id": 29,
+              "product_id": 88,
+              "product_code": 1168,
+              "product_name": "netent",
+              "game_type": "SLOT",
+              "product_title": "Netent"
+       },
+       {
+              "provider": "Evolution",
+              "currency": "IDR2",
+              "status": "ACTIVATED",
+              "provider_id": 29,
+              "product_id": 86,
+              "product_code": 1166,
+              "product_name": "no_limit_city",
+              "game_type": "SLOT",
+              "product_title": "NoLimitCity"
+       },
+       {
+              "provider": "Evolution",
+              "currency": "IDR2",
+              "status": "ACTIVATED",
+              "provider_id": 29,
+              "product_id": 89,
+              "product_code": 1169,
+              "product_name": "redtiger",
+              "game_type": "SLOT",
+              "product_title": "RedTiger"
+       },
+       {
+              "provider": "IBC",
+              "currency": "IDR2",
+              "status": "ACTIVATED",
+              "provider_id": 30,
+              "product_id": 43,
+              "product_code": 1046,
+              "product_name": "saba",
+              "game_type": "SPORT_BOOK",
+              "product_title": "Saba"
+       },
+       {
+              "provider": "Dream Gaming",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 33,
+              "product_id": 51,
+              "product_code": 1052,
+              "product_name": "dream_gaming",
+              "game_type": "LIVE_CASINO",
+              "product_title": "Dream Gaming"
+       },
+       {
+              "provider": "JDB",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 41,
+              "product_id": 58,
+              "product_code": 1085,
+              "product_name": "jdb",
+              "game_type": "FISHING",
+              "product_title": "JDB"
+       },
+       {
+              "provider": "CQ9",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 47,
+              "product_id": 48,
+              "product_code": 1009,
+              "product_name": "cq9",
+              "game_type": "FISHING",
+              "product_title": "CQ9"
+       },
+       {
+              "provider": "Jili",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 48,
+              "product_id": 28,
+              "product_code": 1091,
+              "product_name": "jili_tcg",
+              "game_type": "FISHING",
+              "product_title": "JiLi"
+       },
+       {
+              "provider": "Jili",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 48,
+              "product_id": 115,
+              "product_code": 1091,
+              "product_name": "jili_tcg",
+              "game_type": "POKER",
+              "product_title": "JiLi"
+       },
+       {
+              "provider": "MrSlotty",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 49,
+              "product_id": 14,
+              "product_code": 1097,
+              "product_name": "funtagaming",
+              "game_type": "SLOT",
+              "product_title": "Funta"
+       },
+       {
+              "provider": "AI Live Casino",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 102,
+              "product_id": 41,
+              "product_code": 1149,
+              "product_name": "ai_live_casino",
+              "game_type": "LIVE_CASINO",
+              "product_title": "AI Live Casino"
+       },
+       {
+              "provider": "Fachai",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 113,
+              "product_id": 81,
+              "product_code": 1079,
+              "product_name": "fachai",
+              "game_type": "FISHING",
+              "product_title": "FaChai"
+       },
+       {
+              "provider": "FB Sports",
+              "currency": "IDR",
+              "status": "ACTIVATED",
+              "provider_id": 123,
+              "product_id": 109,
+              "product_code": 1183,
+              "product_name": "fb_sports",
+              "game_type": "SPORT_BOOK",
+              "product_title": "FB Sports"
+       }
+]

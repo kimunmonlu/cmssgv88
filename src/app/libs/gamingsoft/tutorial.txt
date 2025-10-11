@@ -1,0 +1,5 @@
+b1: thay config tại test/config.js
+b2: chạy node path/test/getProduction.js để lấy getProduction
+b3: coppy list product ở terminal cho vào example_data/production.json
+b4: chạy node path/import/product.js để import production vào db
+b5: chạy node path/import/game.js để import game vào db

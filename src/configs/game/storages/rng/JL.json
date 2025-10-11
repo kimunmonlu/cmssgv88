@@ -1,0 +1,22 @@
+{
+    "JL001": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/JL/JL001.png",
+        "name": "Fortune Tree"
+    },
+    "JL002": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/JL/JL002.png", 
+        "name": "Lucky Slots"
+    },
+    "JL003": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/JL/JL003.png",
+        "name": "Dragon Gold"
+    },
+    "JL004": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/JL/JL004.png",
+        "name": "Treasure Hunt"
+    },
+    "JL005": {
+        "icon": "https://images.b728484.com:42666/TCG_GAME_ICONS/JL/JL005.png",
+        "name": "Magic Gems"
+    }
+}

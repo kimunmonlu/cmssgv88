@@ -1,0 +1,17 @@
+[
+       {
+              "name": "Xem Danh Sách Người Dùng",
+              "alias": "view_user_list",
+              "allow": true
+       },
+       {
+              "name": "Xem Thông Tin Cá Nhân",
+              "alias": "view_me",
+              "allow": true
+       },
+       {
+              "name": "Xem Thông Tin Người Dùng Khác",
+              "alias": "view_other_user",
+              "allow": true
+       }
+]

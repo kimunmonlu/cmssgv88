@@ -129,7 +129,6 @@ module.exports = {
                                                  TEXT_ENUM.ERROR_FORM.INVALID_FIELD,
                                           ),
                                    );
-
                      const data = await CmsUserService.UpdateUserInfo(req.body);
                      return res.status(200).json(data);
               } catch (e) {

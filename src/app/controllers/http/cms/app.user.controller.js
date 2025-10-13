@@ -461,7 +461,11 @@ module.exports = {
                                    );
 
                      try {
-                            const update = await AppUserService.UpdateUserInfo(req.body);
+                            const adminInfo = {
+                                   userId: req.user?.id,
+                            };
+
+                            const update = await AppUserService.UpdateUserInfo(req.body, adminInfo);
                             return res.status(200).json(update);
                      } catch (e) {
                             console.log(e);

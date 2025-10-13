@@ -19,11 +19,6 @@ require("@Models/game_api/association");
 // Initialize Agent Model Association
 require("@Models/agent/association");
 
-const sequelizeConn = env.ENV_ENVIROMENT === "development"
-       ? sequelize.sync({
-              alter: true,
-              logging: env.MYSQL_LOG_SYNC === "true" ? console.log : false
-       })
-       : sequelize.authenticate();
+const sequelizeConn= sequelize.authenticate();
 
 module.exports = sequelizeConn;

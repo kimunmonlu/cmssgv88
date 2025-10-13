@@ -13,9 +13,13 @@ const RoleService = require("@Services/http/app/role.service");
 const UtilString = require("@Utils/string/random");
 const PaymentTransactionService = require("@Services/payment/payment_transaction.service");
 const GameState = require("@Controllers/socket/app/action/GameState");
+const UserUpdateLogService = require("@Services/http/app/user_update_log.service");
+const { AppUserUpdateLogModel } = require("@Models/app/user_update_log/user_update_log.model");
 
 /*** BALANCE FLUCTUATION ***/
 const { AppUserBalanceFluctModel } = require("@Models/app/balance/balance_fluct.model");
+const { Op } = require('sequelize');
+const sequelize = require("@Databases/mysql");
 
 module.exports = {
        GetUserInfo: async function (id) {
@@ -194,7 +198,7 @@ module.exports = {
                      );
               }
        },
-       UpdateUserInfo: async function (data) {
+       UpdateUserInfo: async function (data, adminInfo = null) {
               let assocScopes = [];
               const info = await AppUserModel.scope(assocScopes).findOne({
                      where: { id: data.id },
@@ -205,6 +209,9 @@ module.exports = {
                             CODE_ENUM.ERROR_CODES.AccountNotFound,
                             TEXT_ENUM.ERROR_CODES.AccountNotFound,
                      );
+              const oldData = {
+                     phone: info.phone,
+              };
 
               if (data?.account_type && Object.values(AppUserModel.ACCOUNT_TYPE_ENUM).indexOf(data.account_type) > -1)
                      info.account_type = data.account_type;
@@ -263,9 +270,9 @@ module.exports = {
                             info.phone = null;
                             info.telegram_id = null;
                      }
+                     info.verify = data.verify;
               }
 
-              // nếu có mã giới thiệu thì tìm đại lý và lưu vào referral_id
               if (data?.referral_code) {
                      const referral = await AgentUserModel.findOne({
                             where: { referral_code: data.referral_code },
@@ -277,9 +284,27 @@ module.exports = {
               if (typeof data.is_block_chat === "boolean") {
                      info.is_block_chat = data.is_block_chat;
               }
-
               await info.save();
-              info.reload();
+              await info.reload();
+              try {
+                     if (adminInfo) {
+                            await UserUpdateLogService.logChangesFromObjects({
+                                   uid: info.id,
+                                   oldData: oldData,
+                                   newData: {
+                                          email: info.email,
+                                          phone: info.phone,
+                                   },
+                                   updated_by: adminInfo.userId,
+                                   updated_by_type: AppUserUpdateLogModel.UPDATED_BY_TYPE_ENUM.CMS,
+                                   ip: adminInfo.ip,
+                                   user_agent: adminInfo.userAgent,
+                                   note: adminInfo.note || `CMS admin updated user #${info.id}`,
+                            });
+                     }
+              } catch (logError) {
+                     console.error("[UpdateUserInfo] Failed to log user update:", logError);
+              }
 
               // nếu blocked và user đang online thì kick authen
               if (data.status == AppUserModel.STATUS_ENUM.BLOCKED) {

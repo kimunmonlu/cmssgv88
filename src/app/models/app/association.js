@@ -15,6 +15,7 @@ const { AppUserRefundBetModel } = require("./refund_bet/refund_bet.model");
 const { AppEventFirstDepositModel } = require("./event/first_deposit/event_first_deposit.model");
 const { AppEventMilestoneDepositModel } = require("./event/milestone_deposit/event_milestone_deposit.model");
 const { AppEventMilestoneDepositProgressModel } = require("./event/milestone_deposit/event_milestone_deposit_progress.model");
+const { AppUserUpdateLogModel } = require("./user_update_log/user_update_log.model");
 
 
 AppUserInboxModel;
@@ -29,6 +30,7 @@ AppUserBalanceFluctModel;
 AppAnnouncementModel;
 AppUserRefundBetModel;
 AppEventFirstDepositModel;
+AppUserUpdateLogModel;
 
 AppUserModel.belongsTo(AppRoleListModel, {
        as: "user_role",
@@ -130,4 +132,15 @@ AppEventMilestoneDepositProgressModel.belongsTo(AppEventMilestoneDepositModel, {
 AppEventMilestoneDepositModel.hasMany(AppEventMilestoneDepositProgressModel, {
        as: "milestoneDepositProgress", // Đổi tên tránh trùng với tên thuộc tính
        foreignKey: "milestoneDepositId",
+});
+
+
+AppUserUpdateLogModel.belongsTo(AppUserModel, {
+       as: "userInfo",
+       foreignKey: "uid",
+});
+
+AppUserModel.hasMany(AppUserUpdateLogModel, {
+       as: "updateLogs",
+       foreignKey: "uid",
 });

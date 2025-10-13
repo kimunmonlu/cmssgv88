@@ -1,6 +1,7 @@
 const router = require("express").Router();
 const authPerms = require("@Middlewares/cms/authPerms.middleware");
 const _controller = require("@Controllers/http/cms/app.user.controller");
+const _updateLogController = require("@Controllers/http/cms/app.user_update_log.controller");
 
 router.route("/").get([authPerms(["view_app_user_list"])], (req, res) => _controller.GetListAppUsers(req, res));
 
@@ -34,5 +35,21 @@ router.route("/tip-history").get([authPerms(["view_app_user_tip_history"])], (re
 router.route("/get-list-balance-fluct").get([authPerms(["view_app_user_balance_fluct"])], (req, res) =>
        _controller.GetListBalanceFluct(req, res),
 );
+
+// User Update History Routes
+router.route("/info/:id/update-history")
+       .get([authPerms(["view_app_user_info"])], (req, res) =>
+              _updateLogController.GetUserUpdateHistory(req, res)
+       );
+
+router.route("/info/:id/update-history/:field_name")
+       .get([authPerms(["view_app_user_info"])], (req, res) =>
+              _updateLogController.GetFieldUpdateHistory(req, res)
+       );
+
+router.route("/info/:id/latest-update/:field_name")
+       .get([authPerms(["view_app_user_info"])], (req, res) =>
+              _updateLogController.GetLatestFieldUpdate(req, res)
+       );
 
 module.exports = router;

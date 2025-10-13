@@ -8,6 +8,7 @@ const { AppUserModel } = require("@Models/app/user/user.model");
 const AppRoleService = require("@Services/http/app/role.service");
 const { AppUserInboxModel } = require("@Models/app/inbox/inbox.model");
 const { AgentUserModel } = require("@Models/agent/user/user.model");
+const { createLoginLog } = require("@Services/log_login/log_login.service");
 
 module.exports = {
        CheckToken: async function (token) {
@@ -105,7 +106,7 @@ module.exports = {
                      refresh_token: await JwtToken.CreateRefreshToken(userDocument),
               });
        },
-       LoginWithAccount: async function (username, password) {
+       LoginWithAccount: async function (username, password,req=null) {
               let assocScopes = ["withRole"];
               const user = await AppUserModel.scope(assocScopes).findOne({
                      where: { username },
@@ -122,6 +123,7 @@ module.exports = {
               const userDocument = user.toJSON();
               delete userDocument.password;
               module.exports.UpdateLastLoginTime(userDocument.id);
+              await createLoginLog(userDocument.id, req);
 
               return RESP_DATA.SUCCESS({
                      user: userDocument,

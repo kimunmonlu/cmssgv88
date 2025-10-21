@@ -22,7 +22,13 @@ const defineParams = {
        api_config: {
               type: DataTypes.TEXT,
               get: function () {
-                     return JSON.parse(this.getDataValue("api_config"));
+                     const value = this.getDataValue("api_config");
+                     if (!value) return null;
+                     try {
+                            return JSON.parse(value);
+                     } catch (e) {
+                            return null;
+                     }
               },
               set: function (value) {
                      return this.setDataValue("api_config", JSON.stringify(value));

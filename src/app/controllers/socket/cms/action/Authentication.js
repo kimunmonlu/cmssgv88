@@ -18,6 +18,7 @@ module.exports = {
                                                  type: "error",
                                                  message: "Có người khác đăng nhập vào tài khoản của bạn!",
                                                  time: 10,
+                                                 isLogout: true
                                           },
                                    }),
                             );

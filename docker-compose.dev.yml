@@ -47,6 +47,7 @@ services:
       - redis
     networks:
       - backend_net
+
 volumes:
   redis_data:
   mysql_data:

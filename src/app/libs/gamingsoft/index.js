@@ -17,7 +17,7 @@ class GsService {
               if (config && config.API_1) {
                      actualConfig = config.API_1;
               }
-              
+
               // Map camelCase to snake_case for compatibility
               const finalConfig = {
                      operator_url: actualConfig.url || actualConfig.operator_url,
@@ -27,12 +27,12 @@ class GsService {
                      currency: actualConfig.currency,
                      language: actualConfig.language
               };
-              
+
               if (!finalConfig || !finalConfig.merchant_code || !finalConfig.des_key || !finalConfig.sign_key) {
                      console.error("ERROR: Invalid config passed to GsService constructor:", finalConfig);
                      throw new Error("Invalid config: merchant_code, des_key, and sign_key are required");
               }
-              
+
               this.ApiConfig = {
                      ...finalConfig,
                      defaultPassword: "123123123Aa",
@@ -209,6 +209,19 @@ class GsService {
                                    sign: hashData.sign
                             })
                      });
+                     console.log({
+                            method: "post",
+                            url: this.ApiConfig.operator_url,
+                            timeout: 1000 * this.RequestTimeOut,
+                            headers: {
+                                   "Content-Type": "application/x-www-form-urlencoded"
+                            },
+                            data: qs.stringify({
+                                   merchant_code: this.ApiConfig.merchant_code,
+                                   params: hashData.params,
+                                   sign: hashData.sign
+                            })
+                     },'=>', post.data);
                      return post.data;
               } catch (e) {
                      console.log(`TCG MerchantCode "${this.ApiConfig.merchant_code}" => Error Post API: ${e.message}`);
@@ -222,11 +235,11 @@ class GsService {
                      // Use legacy OpenSSL provider for DES encryption
                      const cipher = crypto.createCipheriv('des-ecb', Buffer.from(this.ApiConfig.des_key, 'utf8'), null);
                      cipher.setAutoPadding(false);
-                     
+
                      var padded = this.pkcs5Pad(JSON.stringify(params), 8);
                      var encryptedParams = cipher.update(padded, 'utf8', 'base64');
                      encryptedParams += cipher.final('base64');
-                     
+
                      return {
                             params: encryptedParams,
                             sign: crypto.createHash('sha256').update(encryptedParams + this.ApiConfig.sign_key).digest('hex')

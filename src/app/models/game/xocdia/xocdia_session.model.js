@@ -32,7 +32,13 @@ const StructorEntity = {
        result: {
               type: DataTypes.TEXT,
               get: function () {
-                     return JSON.parse(this.getDataValue("result"));
+                     const value = this.getDataValue("result");
+                     if (!value) return null;
+                     try {
+                            return JSON.parse(value);
+                     } catch (e) {
+                            return null;
+                     }
               },
               set: function (value) {
                      return this.setDataValue("result", JSON.stringify(value));

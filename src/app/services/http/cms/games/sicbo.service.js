@@ -972,7 +972,6 @@ module.exports = {
               const ROOMS = GAME.ROOMS;
               const ROOM = ROOMS[room.room_code];
               const GameUtils = GAME.UTIL;
-
               if (!ROOM) return RESP_DATA.ERROR(404, "Không tìm thấy phòng này trong máy chủ.");
 
               if (ROOM.is_ended) return RESP_DATA.ERROR(404, "Phiên trò chơi đã kết thúc.");
@@ -1363,6 +1362,12 @@ module.exports = {
                                    session: ROOM.session,
                             },
                      });
+              await GameSicboSessionModel.update(
+                     { is_cancelled: true },
+                     {
+                     where: { room_code: ROOM.roomCode, session: ROOM.session-1 },
+                     }
+                     );
 
                      return RESP_DATA.SUCCESS({
                             room_code: ROOM.roomCode,
@@ -1539,7 +1544,6 @@ module.exports = {
                      const GameUtils = GAME.UTIL;
                      const ROOMS = GAME.ROOMS;
                      const ROOM = ROOMS[room.room_code];
-
                      if (!ROOM) return RESP_DATA.ERROR(404, "Không tìm thấy phòng này trong máy chủ.");
                      const lockAction = {
                             key: `sicbo:cms:set_stop_session_game:${ROOM.roomCode}`,

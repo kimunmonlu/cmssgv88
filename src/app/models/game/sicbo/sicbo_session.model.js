@@ -23,6 +23,10 @@ class GameSicboSessionModel extends Model {
        };
        static RESULT_TEXT_ENUM = RESULT_TEXT_ENUM;
        static scopes = {};
+       static IS_CANCELLED = {
+              TRUE: true,
+              FALSE: false,
+       };
 }
 
 const StructorEntity = {
@@ -35,7 +39,13 @@ const StructorEntity = {
        result: {
               type: DataTypes.TEXT,
               get: function () {
-                     return JSON.parse(this.getDataValue("result"));
+                     const value = this.getDataValue("result");
+                     if (!value) return null;
+                     try {
+                            return JSON.parse(value);
+                     } catch (e) {
+                            return null;
+                     }
               },
               set: function (value) {
                      return this.setDataValue("result", JSON.stringify(value));
@@ -106,6 +116,10 @@ const StructorEntity = {
        completed: {
               type: DataTypes.BOOLEAN,
               defaultValue: GameSicboSessionModel.COMPLETED_ENUM.FALSE,
+       },
+       is_cancelled: {
+              type: DataTypes.BOOLEAN,
+              defaultValue: GameSicboSessionModel.IS_CANCELLED.FALSE,
        },
        createdAt: { type: DataTypes.DATE },
        updatedAt: { type: DataTypes.DATE },

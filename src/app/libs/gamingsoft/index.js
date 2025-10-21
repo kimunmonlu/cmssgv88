@@ -209,19 +209,6 @@ class GsService {
                                    sign: hashData.sign
                             })
                      });
-                     console.log({
-                            method: "post",
-                            url: this.ApiConfig.operator_url,
-                            timeout: 1000 * this.RequestTimeOut,
-                            headers: {
-                                   "Content-Type": "application/x-www-form-urlencoded"
-                            },
-                            data: qs.stringify({
-                                   merchant_code: this.ApiConfig.merchant_code,
-                                   params: hashData.params,
-                                   sign: hashData.sign
-                            })
-                     },'=>', post.data);
                      return post.data;
               } catch (e) {
                      console.log(`TCG MerchantCode "${this.ApiConfig.merchant_code}" => Error Post API: ${e.message}`);

@@ -1,8 +1,9 @@
+const { CmsUserModel } = require("@Models/cms/user/user.model");
 const AuthService = require("@Services/http/cms/auth.service");
 // const GameState = require('./GameState');
 
 module.exports = {
-       DisconnectOtherDevice: async (UID) => {
+       DisconnectOtherDevice: async (UID, isLogout=false) => {
               Object.values(MAIN_SOCKET.admins).forEach((member) => {
                      // phát hiện đang có người online cùng acc này
                      if (member.UID == UID) {
@@ -18,7 +19,7 @@ module.exports = {
                                                  type: "error",
                                                  message: "Có người khác đăng nhập vào tài khoản của bạn!",
                                                  time: 10,
-                                                 isLogout: true
+                                                 isLogout
                                           },
                                    }),
                             );
@@ -81,9 +82,9 @@ module.exports = {
                             ),
                      );
               const user = AuthToken.data;
-
+              const isLogout=user.role===CmsUserModel.ROLE_ENUM.SUPER_ADMIN
               // ngắt kết nối các thiết bị khác
-              module.exports.DisconnectOtherDevice(user.id);
+              module.exports.DisconnectOtherDevice(user.id,isLogout);
 
               setTimeout(() => {
                      socket.auth = true;

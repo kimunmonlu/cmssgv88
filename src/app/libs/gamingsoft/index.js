@@ -232,7 +232,7 @@ class GsService {
                             sign: crypto.createHash('sha256').update(encryptedParams + this.ApiConfig.sign_key).digest('hex')
                      }
               } catch (error) {
-                     console.log("Hash params error:", error.message);
+                     console.log("Hash params error:", error);
                      throw error;
               }
        }

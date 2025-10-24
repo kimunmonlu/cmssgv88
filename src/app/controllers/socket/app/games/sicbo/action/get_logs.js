@@ -1,4 +1,5 @@
 const { GameSicboSessionModel } = require("@Models/game/sicbo/sicbo_session.model");
+const { Op } = require("sequelize");
 const DEFAULT_LIMIT = 100;
 
 module.exports = async function (socket, data) {
@@ -53,7 +54,10 @@ module.exports = async function (socket, data) {
                      where: {
                             room_code: ROOM.roomCode,
                             is_new: GameSicboSessionModel.IS_NEW.FALSE,
-                            completed: GameSicboSessionModel.COMPLETED_ENUM.TRUE,
+                             [Op.or]:{
+                                   completed: GameSicboSessionModel.COMPLETED_ENUM.TRUE,
+                                   is_cancelled:true
+                            },
                             is_session_end: GameSicboSessionModel.IS_SESSION_END.FALSE,
                      },
                      attributes: ["session", "result"],

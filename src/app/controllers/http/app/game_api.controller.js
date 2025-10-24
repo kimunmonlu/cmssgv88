@@ -167,12 +167,26 @@ module.exports = {
                      if (req.query.product_type) {
                             match.product_type = req.query.product_type;
                      }
-                     if (req.query.game_type) {
-                            const gameTypes = req.query.game_type.split(",").map(type => type.trim());
-                            match.game_type = {
-                                   [Op.in]: gameTypes
-                            };
-                     }
+                  if (req.query.game_type) {
+                          // Bản đồ quy đổi game_type
+                          const typeMap = {
+                            FISHING: 'FISH',
+                            LOTTERY: 'LOTT',
+                            SPORT_BOOK: 'SPORTS',
+                            SLOT: 'RNG'
+                          };
+
+                      // Tách các loại (nếu có nhiều giá trị, ví dụ "FISHING,SLOT")
+                      const gameTypes = req.query.game_type
+                        .split(',')
+                        .map(type => type.trim().toUpperCase()) // chuẩn hóa chữ hoa
+                        .map(type => typeMap[type] || type);    // chuyển đổi theo mapping (nếu có)
+                    
+                      match.game_type = {
+                        [Op.in]: gameTypes
+                      };
+                    }
+
                      
                      console.log("📋 Match criteria:", match);
                      // Attributes (select fields) & assocScopes (relations)

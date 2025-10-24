@@ -1192,7 +1192,12 @@ module.exports = {
                             }),
                      );
 
-
+                    await GameXocdiaSessionModel.update(
+                     { is_cancelled: true },
+                     {
+                     where: { room_code: ROOM.roomCode, session: ROOM.session-1 },
+                     }
+                     );
                      // clean bet data
                      await GameXocdiaBetOrderModel.destroy({
                             where: {

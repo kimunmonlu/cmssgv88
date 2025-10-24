@@ -21,7 +21,7 @@
 #!/usr/bin/env bash
 
 # Chạy server chính và in log ra console
-node src/app/server.js | sed 's/^/[SERVER] /' &
+node --openssl-legacy-provider src/app/server.js | sed 's/^/[SERVER] /' &
 
 # Đợi server chạy xong
 sleep 15

@@ -54,7 +54,10 @@ module.exports = async function (socket, data) {
                      where: {
                             room_code: ROOM.roomCode,
                             is_new: GameXocdiaSessionModel.IS_NEW.FALSE,
-                            completed: GameXocdiaSessionModel.COMPLETED_ENUM.TRUE,
+                            [Op.or]:{
+                                   completed: GameXocdiaSessionModel.COMPLETED_ENUM.TRUE,
+                                   is_cancelled:true
+                            },
                             is_session_end: GameXocdiaSessionModel.IS_SESSION_END.FALSE,
                      },
                      attributes: ["session", "result"],

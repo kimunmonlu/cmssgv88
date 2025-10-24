@@ -12,6 +12,11 @@ module.exports = {
               COCK_FIGHTING: "COCK_FIGHTING",
               BONUS: "BONUS",
               OTHER: "OTHER",
+              FISH:'FISH',
+              RNG:'RNG',
+              LIVE:'LIVE',
+              SPORTS:'SPORTS',
+              PVP:'PVP'
        },
        CURRENCY_ENUM: {
               IDR: "IDR",

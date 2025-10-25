@@ -60,7 +60,7 @@ module.exports = async function (socket, data) {
                             },
                             is_session_end: GameSicboSessionModel.IS_SESSION_END.FALSE,
                      },
-                     attributes: ["session", "result"],
+                     attributes: ["session", "result","is_cancelled"],
                      order: [["session", "DESC"]],
                      limit,
               }),

@@ -17,6 +17,10 @@ class GameXocdiaSessionModel extends Model {
               TRUE: true,
               FALSE: false,
        };
+           static IS_CANCELLED = {
+              TRUE: true,
+              FALSE: false,
+       };
        static RESULT_TEXT_ENUM = RESULT_TEXT_ENUM;
        static RESULT_FACE_ENUM = RESULT_FACE_ENUM;
        static scopes = {};
@@ -111,6 +115,10 @@ const StructorEntity = {
        completed: {
               type: DataTypes.BOOLEAN,
               defaultValue: GameXocdiaSessionModel.COMPLETED_ENUM.FALSE,
+       },
+       is_cancelled: {
+              type: DataTypes.BOOLEAN,
+              defaultValue: GameXocdiaSessionModel.IS_CANCELLED.FALSE,
        },
        createdAt: { type: DataTypes.DATE },
        updatedAt: { type: DataTypes.DATE },

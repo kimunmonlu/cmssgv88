@@ -1373,7 +1373,57 @@ module.exports = {
                             room_code: ROOM.roomCode,
                             is_locked: ROOM.is_locked,
                      });
-              } else {
+              }
+
+             if(ROOM.state == ROOM.STATE_ENUM.STOP_BET || ROOM.state ==  ROOM.STATE_ENUM.START_BET ||ROOM.state == ROOM.STATE_ENUM.STOP_BET || ROOM.state == ROOM.STATE_ENUM.REFURN_BET) {
+                     const listBetImport = [...ROOM.listBet].sort((a,b)=> a.time - b.time);
+              if(listBetImport.length > 0) {
+                       const updatePromises = listBetImport.map(async (e) => {
+                                   if (e.amount > 0) {
+                                          const user = await AppUserModel.findOne({ where: { id: e.id } });
+                                          if (user) {
+                                                 let userBeforeBalance = user.balance;
+                                                 user.balance += e.amount;
+                                                 let userAfterBalance = user.balance;
+
+                                                 await AppUserBalanceFluctModel.createBalaceFluct(
+                                                        admin.id,
+                                                        admin.username,
+                                                        user.id,
+                                                        user.username,
+                                                        AppUserBalanceFluctModel.TRANSACTION_ACTION_TYPE_ENUM.PLUS,
+                                                        AppUserBalanceFluctModel.TRANSACTION_TYPE_ENUM.ADMIN_CANCEL_SESSION,
+                                                        AppUserBalanceFluctModel.GAME_NAME.SICBO,
+                                                        AppUserBalanceFluctModel.GAME_TYPE.PUBLIC,
+                                                        ROOM.roomCode,
+                                                        ROOM.session,
+                                                        e.id,
+                                                        userBeforeBalance,
+                                                        userAfterBalance,
+                                                        `Hoàn cược ${UTIL.numberWithCommas(e.id)} phòng ${ROOM.roomCode} phiên #${ROOM.session}.`,
+                                                 );
+
+                                                 return user.save();
+                                          }
+                                   }
+                            });
+                            await Promise.all(updatePromises);
+              }
+              await this.helpCancelSession(ROOM,GameUtils,MAIN_SOCKET);
+             const data= await GameSicboSessionModel.create({
+              is_cancelled:true,
+              room_code: ROOM.roomCode,
+              result: [0,0,0],
+              result_text: GameSicboSessionModel.RESULT_TEXT_ENUM.SMALL,
+              session: ROOM.session-1,
+              completed: GameSicboSessionModel.COMPLETED_ENUM.FALSE});
+              console.log(data,"kkkkkkkkkkkkkkkkkkk")
+              return RESP_DATA.SUCCESS({
+                            room_code: ROOM.roomCode,
+                            is_locked: ROOM.is_locked,
+              });
+              }
+              else {
                      return RESP_DATA.ERROR(500, "Chưa thể hủy cược bây giờ.");
               }
        },
@@ -1747,5 +1797,275 @@ module.exports = {
 
                      return response;
               }
-       }
+       },
+        helpCancelSession: async function (ROOM, GameUtils,MAIN_SOCKET) {
+              ROOM.state = ROOM.STATE_ENUM.FINISH;
+              ROOM.currentTime = 0;
+              ROOM.session += 1;
+
+                     // Reset các biến cược
+              ROOM.listBet = [];
+              ROOM.listBetShow = [];
+              ROOM.listBetEquals = {
+                            big: [],
+                            small: [],
+                            sum_4: [],
+                            sum_5: [],
+                            sum_6: [],
+                            sum_7: [],
+                            sum_8: [],
+                            sum_9: [],
+                            sum_10: [],
+                            sum_11: [],
+                            sum_12: [],
+                            sum_13: [],
+                            sum_14: [],
+                            sum_15: [],
+                            sum_16: [],
+                            sum_17: [],
+                            triple_any: [],
+                            triple_1: [],
+                            triple_2: [],
+                            triple_3: [],
+                            triple_4: [],
+                            triple_5: [],
+                            triple_6: [],
+                            double_1: [],
+                            double_2: [],
+                            double_3: [],
+                            double_4: [],
+                            double_5: [],
+                            double_6: [],
+                            single_1: [],
+                            single_2: [],
+                            single_3: [],
+                            single_4: [],
+                            single_5: [],
+                            single_6: [],
+                            pair_1_2: [],
+                            pair_1_3: [],
+                            pair_1_4: [],
+                            pair_1_5: [],
+                            pair_1_6: [],
+                            pair_2_3: [],
+                            pair_2_4: [],
+                            pair_2_5: [],
+                            pair_2_6: [],
+                            pair_3_4: [],
+                            pair_3_5: [],
+                            pair_3_6: [],
+                            pair_4_5: [],
+                            pair_4_6: [],
+                            pair_5_6: []
+                     }; // reset danh sách các bản ghi cần xử lý
+
+                     // Reset biến tiền cược các cửa
+                     ROOM.betDoorAmount = {
+                            big: 0,
+                            small: 0,
+                            sum_4: 0,
+                            sum_5: 0,
+                            sum_6: 0,
+                            sum_7: 0,
+                            sum_8: 0,
+                            sum_9: 0,
+                            sum_10: 0,
+                            sum_11: 0,
+                            sum_12: 0,
+                            sum_13: 0,
+                            sum_14: 0,
+                            sum_15: 0,
+                            sum_16: 0,
+                            sum_17: 0,
+                            triple_any: 0,
+                            triple_1: 0,
+                            triple_2: 0,
+                            triple_3: 0,
+                            triple_4: 0,
+                            triple_5: 0,
+                            triple_6: 0,
+                            double_1: 0,
+                            double_2: 0,
+                            double_3: 0,
+                            double_4: 0,
+                            double_5: 0,
+                            double_6: 0,
+                            single_1: 0,
+                            single_2: 0,
+                            single_3: 0,
+                            single_4: 0,
+                            single_5: 0,
+                            single_6: 0,
+                            pair_1_2: 0,
+                            pair_1_3: 0,
+                            pair_1_4: 0,
+                            pair_1_5: 0,
+                            pair_1_6: 0,
+                            pair_2_3: 0,
+                            pair_2_4: 0,
+                            pair_2_5: 0,
+                            pair_2_6: 0,
+                            pair_3_4: 0,
+                            pair_3_5: 0,
+                            pair_3_6: 0,
+                            pair_4_5: 0,
+                            pair_4_6: 0,
+                            pair_5_6: 0
+                     }
+
+                     // Reset biến số người cược các cửa
+                     ROOM.betPlayerCount = {
+                            big: 0,
+                            small: 0,
+                            sum_4: 0,
+                            sum_5: 0,
+                            sum_6: 0,
+                            sum_7: 0,
+                            sum_8: 0,
+                            sum_9: 0,
+                            sum_10: 0,
+                            sum_11: 0,
+                            sum_12: 0,
+                            sum_13: 0,
+                            sum_14: 0,
+                            sum_15: 0,
+                            sum_16: 0,
+                            sum_17: 0,
+                            triple_any: 0,
+                            triple_1: 0,
+                            triple_2: 0,
+                            triple_3: 0,
+                            triple_4: 0,
+                            triple_5: 0,
+                            triple_6: 0,
+                            double_1: 0,
+                            double_2: 0,
+                            double_3: 0,
+                            double_4: 0,
+                            double_5: 0,
+                            double_6: 0,
+                            single_1: 0,
+                            single_2: 0,
+                            single_3: 0,
+                            single_4: 0,
+                            single_5: 0,
+                            single_6: 0,
+                            pair_1_2: 0,
+                            pair_1_3: 0,
+                            pair_1_4: 0,
+                            pair_1_5: 0,
+                            pair_1_6: 0,
+                            pair_2_3: 0,
+                            pair_2_4: 0,
+                            pair_2_5: 0,
+                            pair_2_6: 0,
+                            pair_3_4: 0,
+                            pair_3_5: 0,
+                            pair_3_6: 0,
+                            pair_4_5: 0,
+                            pair_4_6: 0,
+                            pair_5_6: 0
+                     };
+
+                     // Reset biến dữ liệu cửa
+              ROOM.dataDoor = {
+                            big: 0,
+                            small: 0,
+                            sum_4: 0,
+                            sum_5: 0,
+                            sum_6: 0,
+                            sum_7: 0,
+                            sum_8: 0,
+                            sum_9: 0,
+                            sum_10: 0,
+                            sum_11: 0,
+                            sum_12: 0,
+                            sum_13: 0,
+                            sum_14: 0,
+                            sum_15: 0,
+                            sum_16: 0,
+                            sum_17: 0,
+                            triple_any: 0,
+                            triple_1: 0,
+                            triple_2: 0,
+                            triple_3: 0,
+                            triple_4: 0,
+                            triple_5: 0,
+                            triple_6: 0,
+                            double_1: 0,
+                            double_2: 0,
+                            double_3: 0,
+                            double_4: 0,
+                            double_5: 0,
+                            double_6: 0,
+                            single_1: 0,
+                            single_2: 0,
+                            single_3: 0,
+                            single_4: 0,
+                            single_5: 0,
+                            single_6: 0,
+                            pair_1_2: 0,
+                            pair_1_3: 0,
+                            pair_1_4: 0,
+                            pair_1_5: 0,
+                            pair_1_6: 0,
+                            pair_2_3: 0,
+                            pair_2_4: 0,
+                            pair_2_5: 0,
+                            pair_2_6: 0,
+                            pair_3_4: 0,
+                            pair_3_5: 0,
+                            pair_3_6: 0,
+                            pair_4_5: 0,
+                            pair_4_6: 0,
+                            pair_5_6: 0
+                     };
+
+
+                     // gửi lệnh bắt đầu tới tất cả người trong phòng
+                     MAIN_SOCKET.UTIL.broadcast(
+                            ROOM.players,
+                            SOCKET_RESP_DATA(
+                                   SOCKET_EVENT.GAME,
+                                   GameUtils.RESP_DATA(ROOM.roomCode, {
+                                          state: ROOM.state,
+                                          session: ROOM.session,
+                                          // new_game: true,
+                                          call_update: true,
+                                   }),
+                            ),
+                     );
+
+                     // gửi lệnh hiển thị bảng show kết quả máy chọn phím cho dealer đang xem
+                     Object.values(ROOM.players).forEach((socket) => {
+                            if (
+                                   socket &&
+                                   socket.readyState === 1 &&
+                                   typeof socket.red === "function" &&
+                                   socket.account_type == AppUserModel.ACCOUNT_TYPE_ENUM.DEALER
+                            ) {
+                                   socket.red(
+                                          SOCKET_RESP_DATA(
+                                                 SOCKET_EVENT.GAME,
+                                                 GameUtils.RESP_DATA(ROOM.roomCode, {
+                                                        state: ROOM.state,
+                                                        dealer: { show_confirm_result: false },
+                                                 }),
+                                          ),
+                                   );
+                            }
+                     });
+
+                     MAIN_SOCKET.UTIL.broadcast(
+                            ROOM.players,
+                            SOCKET_RESP_DATA(SOCKET_EVENT.NOTIFICATION, {
+                                   notify_type: "sicbo",
+                                   notify_data: {
+                                          type: "info",
+                                          message: "Phiên trò chơi đã được hủy bỏ!",
+                                   },
+                            }),
+                     );
+
+              }
 };

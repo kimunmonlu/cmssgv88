@@ -21,6 +21,10 @@ class GameSicboSessionModel extends Model {
               TRUE: true,
               FALSE: false,
        };
+       static IS_CANCELLED = {
+              TRUE: true,
+              FALSE: false,
+       }
        static RESULT_TEXT_ENUM = RESULT_TEXT_ENUM;
        static scopes = {};
        static IS_CANCELLED = {

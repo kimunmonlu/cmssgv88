@@ -18,7 +18,7 @@ module.exports = {
        DebugGameData: async (req, res) => {
               try {
                      const { GameApiGameListModel } = require("@Models/game_api/config/game_config.model");
-                     
+
                      const totalGames = await GameApiGameListModel.count();
                      const slotGames = await GameApiGameListModel.count({ where: { game_type: 'SLOT' } });
                      const sampleGames = await GameApiGameListModel.findAll({ limit: 5 });
@@ -26,7 +26,7 @@ module.exports = {
                             attributes: ['product_type'],
                             group: ['product_type']
                      });
-                     
+
                      return res.status(200).json({
                             total_games: totalGames,
                             slot_games: slotGames,
@@ -105,25 +105,25 @@ module.exports = {
               try {
                      console.log("=== GAMELIST REQUEST START ===");
                      console.log("📥 Original request:", JSON.stringify(req.query, null, 2));
-                     
-                     // Mapping product_type từ client format sang database format  
+
+                     // Mapping product_type từ client format sang database format
                      const productMapping = {
                          '112': '1022',  // SEX - client sends 112, database has 1022
                          // All existing product_types in database (keep as is)
                          '1002': '1002', '1004': '1004', '1006': '1006', '1007': '1007',
                          '1009': '1009', '1012': '1012', '1020': '1020', '1022': '1022',
-                         '1046': '1046', '1052': '1052', '1064': '1064', '1065': '1065', 
+                         '1046': '1046', '1052': '1052', '1064': '1064', '1065': '1065',
                          '1079': '1079', '1085': '1085', '1091': '1091', '1097': '1097',
                          '1102': '1102', '1138': '1138', '1149': '1149', '1172': '1172',
                          '1184': '1184', '1185': '1185', '1203': '1203', '1240': '1240', '1241': '1241',
                          // Special mappings where client format differs from database
                          '1055': '1085'  // JDB -> client sends 1055, database has 1085
                      };
-                     
+
                      // Temporarily disable mapping to test
                      console.log("📍 Original product_type:", req.query.product_type);
                      console.log("🔍 Available database product_types: 1002, 1004, 1006, 1007, 1009, 1012, 1020, 1022, 1046, 1052, 1064, 1065, 1079, 1085, 1091, 1097, 1102, 1138, 1149, 1172, 1184, 1185, 1203, 1240, 1241");
-                     
+
                      // Enable mapping - client sends 112, database has 1022
                      if (req.query.product_type && productMapping[req.query.product_type]) {
                          const oldType = req.query.product_type;
@@ -135,7 +135,7 @@ module.exports = {
                      }
 
                      console.log("📤 Final query params:", JSON.stringify(req.query, null, 2));
-                     
+
                      const validator = GameApiValidator.GameList(req.query);
                      if (!validator.stopOnFirstFailure().validate())
                             return res
@@ -154,7 +154,7 @@ module.exports = {
                      const sort = req.query.sort?.toUpperCase() || "ASC";
 
                      const match = {};
-                     
+
                      // Đơn giản hóa để tránh lỗi Sequelize
                      if (req.query.game_name) {
                             match.game_name = {
@@ -181,13 +181,13 @@ module.exports = {
                         .split(',')
                         .map(type => type.trim().toUpperCase()) // chuẩn hóa chữ hoa
                         .map(type => typeMap[type] || type);    // chuyển đổi theo mapping (nếu có)
-                    
+
                       match.game_type = {
                         [Op.in]: gameTypes
                       };
                     }
 
-                     
+
                      console.log("📋 Match criteria:", match);
                      // Attributes (select fields) & assocScopes (relations)
                      const sensitiveFields = ["deletedAt"];
@@ -320,22 +320,22 @@ module.exports = {
        LaunchGame: async (req, res) => {
               try {
                      console.log("LaunchGame request:", req.body);
-                     
+
                      // LaunchGame: Client sends database format, no mapping needed for game lookup
                      console.log("📍 LaunchGame product_type:", req.body.product_type);
                      console.log("🎯 Using original product_type for game lookup (no mapping)");
-                     
+
                      // Danh sách product types có trong database
                      const allowedProductTypes = [
-                         '1002', '1004', '1006', '1007', '1009', '1012', '1020', '1022', '1046', '1052', '1064', '1065', 
-                         '1079', '1085', '1091', '1097', '1102', '1138', '1149', '1172', '1184', '1185', 
+                         '1002', '1004', '1006', '1007', '1009', '1012', '1020', '1022', '1046', '1052', '1064', '1065',
+                         '1079', '1085', '1091', '1097', '1102', '1138', '1149', '1172', '1184', '1185',
                          '1203', '1240', '1241',
                          // TCGaming API format codes (for API calls, not database lookup)
-                         '2', '4', '6', '7', '9', '16', '27', '39', '43', '47', '52', '55', '64', '65', '76', '79', 
-                         '93', '98', '102', '104', '118', '138', '140', '141', '147', '157', '162', '172', '173', 
+                         '2', '4', '6', '7', '9', '16', '27', '39', '43', '47', '52', '55', '64', '65', '76', '79',
+                         '93', '98', '102', '104', '118', '138', '140', '141', '147', '157', '162', '172', '173',
                          '174', '184', '185', '193', '202', '203', '240', '241', '420'
                      ];
-                     
+
                      if (!allowedProductTypes.includes(req.body.product_type)) {
                          console.log(`❌ Product type ${req.body.product_type} not allowed for merchant`);
                          return res.status(200).json({
@@ -343,7 +343,7 @@ module.exports = {
                              error_message: "Trò chơi này hiện tại không khả dụng. Vui lòng liên hệ admin để được hỗ trợ."
                          });
                      }
-                     
+
                      const validator = GameApiValidator.LaunchGame(req.body);
                      if (!validator.stopOnFirstFailure().validate())
                             return res
@@ -375,11 +375,10 @@ module.exports = {
               try {
                      const { id } = req.params;
                      const { code, platform } = req.query;
-
                      if (!id || !code) {
-                         return res.status(200).json({ 
-                             status: false, 
-                             msg: "Error Missing Params!" 
+                         return res.status(200).json({
+                             status: false,
+                             msg: "Error Missing Params!"
                          });
                      }
 
@@ -387,34 +386,33 @@ module.exports = {
                      console.log(`🚀 LaunchGameByID started for user: ${req.user.username} (${req.user.uid})`);
                      console.log(`🎮 Game ID: ${id}, Code: ${code}, Platform: ${platform}`);
                      console.log(`💰 User main wallet balance: ${req.user.balance}`);
-                     
+
                      try {
                          const GameTransferService = require("@Services/game_api/game_transfer.service");
-                         
+
                          // Kiểm tra số dư trong sảnh game trước
                          console.log(`🔍 Checking game balance for product_type: ${id}`);
                          const gameBalanceResult = await GameTransferService.GetGameBalance(req.user, id);
                          console.log(`📊 Game balance result:`, JSON.stringify(gameBalanceResult, null, 2));
-                         
                          if (req.user.balance > 0) {
                              console.log(`💸 Starting auto transfer: ${req.user.balance} from main wallet to game ${id}`);
-                             
+
                              // Luôn nạp từ ví chính vào sảnh nếu có số dư
                              const fakeReq = {
                                  user: req.user,
                                  body: {
                                      amount: req.user.balance,
-                                     type: id,
+                                     type: Number(id),
                                      transferType: 1 // chuyển từ ví chính vào sảnh
                                  }
                              };
-                             
+
                              console.log(`📤 Calling WalletTransfer with params:`, JSON.stringify(fakeReq.body, null, 2));
-                             
+
                              // Gọi chuyển quỹ, không trả về response cho client
                              const transferResult = await GameTransferService.WalletTransfer(req.user, fakeReq.body);
                              console.log(`📤 WalletTransfer result:`, JSON.stringify(transferResult, null, 2));
-                             
+
                              if (gameBalanceResult.code === 200 && gameBalanceResult.data.balance === 0) {
                                  console.log(`✅ Auto transferred ${req.user.balance} from main wallet to empty game ${id}`);
                              } else {
@@ -440,24 +438,9 @@ module.exports = {
                          platform: platform || "html5-desktop"
                      };
 
-                     const data = await GameApiService.LaunchGame(req.user, requestBody);
-                     
-                     if (data.code === 200) {
-                         return res.status(200).json({
-                             status: true,
-                             data: {
-                                 playUrl: data.data.url
-                             },
-                             msg: "success",
-                             code: 200
-                         });
-                     } else {
-                         return res.status(200).json({
-                             status: false,
-                             msg: data.message || "Khởi chạy trò chơi thất bại!",
-                             code: 500
-                         });
-                     }
+                     const data = await GameApiService.LaunchGame(req.user, requestBody)
+                         return res.status(200).json(data);
+
               } catch (error) {
                      console.log(`LaunchGameByID: ${req.params.id} - ${error.message}`);
                      return res.status(200).json({
